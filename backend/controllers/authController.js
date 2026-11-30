@@ -68,6 +68,13 @@ exports.login = async (req, res) => {
     }
 
     const admin = rows[0];
+    if (!admin.password_hash || typeof admin.password_hash !== 'string') {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid credentials. Please verify your username or password.'
+      });
+    }
+
     const isMatch = await bcrypt.compare(password, admin.password_hash);
 
     if (!isMatch) {
@@ -77,8 +84,12 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Update last login
-    await pool.query('UPDATE admins SET last_login = NOW() WHERE id = ?', [admin.id]);
+    // Update last login (wrapped in try/catch so write-permission issues never block login)
+    try {
+      await pool.query('UPDATE admins SET last_login = NOW() WHERE id = ?', [admin.id]);
+    } catch (updateErr) {
+      console.warn('[Auth Controller] Could not update last_login (non-fatal):', updateErr.message);
+    }
 
     const token = jwt.sign(
       { id: admin.id, username: admin.username, role: admin.role },
@@ -100,9 +111,15 @@ exports.login = async (req, res) => {
     });
   } catch (error) {
     console.error('[Auth Controller Login] Error:', error);
+    let msg = 'Internal server error while logging in.';
+    if (error.code === 'ER_NO_SUCH_TABLE') {
+      msg = 'Database error: "admins" table not found. Please import database/cpanel_database.sql.';
+    } else if (error.code === 'ER_ACCESS_DENIED_ERROR' || error.code === 'ECONNREFUSED') {
+      msg = 'Database error: connection failed. Please verify DB credentials in .env.';
+    }
     return res.status(500).json({
       success: false,
-      message: 'Internal server error while logging in.'
+      message: msg
     });
   }
 };
