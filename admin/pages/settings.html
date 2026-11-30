@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Settings – Om Thadkar Admin</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/images/om-thadkar-signature-logo.png">
+
+    <!-- Google Fonts: Roboto & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/trajan-pro" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Theme CSS -->
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-brand">
+      <a href="/" target="_blank" title="View Public Portfolio">
+        <div class="admin-sidebar-logo-box">
+          <img src="/images/om-thadkar-signature-logo.png" alt="Om Thadkar Logo" class="admin-sidebar-logo-img">
+        </div>
+      </a>
+      <div class="text-secondary small mt-2 letter-spacing-1 text-uppercase" style="font-size:0.7rem;">Artist Portal</div>
+    </div>
+
+    <div class="admin-sidebar-menu">
+      <div class="sidebar-heading">Core Management</div>
+      <a href="/admin" class="sidebar-nav-link">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+      <a href="/admin/gallery" class="sidebar-nav-link">
+        <i class="fa-solid fa-palette"></i> Gallery & Artworks
+      </a>
+      <a href="/admin/exhibitions" class="sidebar-nav-link">
+        <i class="fa-solid fa-building-columns"></i> Exhibitions
+      </a>
+      <a href="/admin/enquiries" class="sidebar-nav-link">
+        <i class="fa-solid fa-envelope-open-text"></i> Enquiries & Messages
+      </a>
+
+      <div class="sidebar-heading mt-3">Configuration</div>
+      <a href="/admin/settings" class="sidebar-nav-link active">
+        <i class="fa-solid fa-sliders"></i> Website Settings
+      </a>
+
+      <div class="sidebar-heading mt-3">Quick Navigation</div>
+      <a href="/" target="_blank" class="sidebar-nav-link">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Public Website
+      </a>
+      <a href="javascript:void(0)" onclick="logoutAdmin()" class="sidebar-nav-link text-danger mt-3">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN WRAPPER ================= -->
+  <div class="admin-main-wrapper">
+    <header class="admin-top-header">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" onclick="document.getElementById('adminSidebar').classList.toggle('show')">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h4 class="mb-0 fs-5 fw-semibold text-dark">Website Configuration & Visual Assets</h4>
+      </div>
+
+      <a href="/" target="_blank" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+        <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Preview Live Site
+      </a>
+    </header>
+
+    <main class="admin-page-content">
+      <div id="settingsAlert" class="alert d-none py-2 mb-4"></div>
+
+      <div class="row g-4">
+        <!-- Main Text Settings Form -->
+        <div class="col-lg-8">
+          <form id="websiteSettingsForm">
+            <!-- Artist Identity & Hero Settings -->
+            <div class="admin-card mb-4">
+              <div class="admin-card-header">
+                <h5 class="admin-card-title">Artist Identity & Homepage Hero</h5>
+              </div>
+              <div class="admin-card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Artist Full Name</label>
+                    <input type="text" id="setting_artist_name" data-setting-key="artist_name" class="form-control" placeholder="Om Thadkar">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Professional Title</label>
+                    <input type="text" id="setting_artist_title" data-setting-key="artist_title" class="form-control" placeholder="Contemporary Charcoal & Graphite Artist">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Hero Main Heading</label>
+                    <input type="text" id="setting_hero_heading" data-setting-key="hero_heading" class="form-control" placeholder="Om Thadkar">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Hero Subheading</label>
+                    <input type="text" id="setting_hero_subheading" data-setting-key="hero_subheading" class="form-control" placeholder="The Art of Charcoal">
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold text-uppercase">Hero Short Introduction</label>
+                    <textarea id="setting_artist_short_intro" data-setting-key="artist_short_intro" rows="2" class="form-control"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Artist Biography -->
+            <div class="admin-card mb-4">
+              <div class="admin-card-header">
+                <h5 class="admin-card-title">Artist Biography (PDF Monograph)</h5>
+              </div>
+              <div class="admin-card-body">
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold text-uppercase">Full Biography Text</label>
+                  <textarea id="setting_artist_biography" data-setting-key="artist_biography" rows="6" class="form-control"></textarea>
+                  <small class="text-muted">Displays in the "About the Artist" section on the home page.</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact & Studio Information -->
+            <div class="admin-card mb-4">
+              <div class="admin-card-header">
+                <h5 class="admin-card-title">Contact & Studio Information</h5>
+              </div>
+              <div class="admin-card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Contact Phone Number</label>
+                    <input type="text" id="setting_contact_number" data-setting-key="contact_number" class="form-control" placeholder="+91 9922885557">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">WhatsApp Number</label>
+                    <input type="text" id="setting_whatsapp_number" data-setting-key="whatsapp_number" class="form-control" placeholder="+91 9922233551">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Contact Email Address</label>
+                    <input type="email" id="setting_contact_email" data-setting-key="contact_email" class="form-control" placeholder="info@omthadkarart.com">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">WhatsApp Direct URL</label>
+                    <input type="url" id="setting_whatsapp_url" data-setting-key="whatsapp_url" class="form-control" placeholder="https://wa.me/919922233551">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Studio Location</label>
+                    <input type="text" id="setting_contact_location" data-setting-key="contact_location" class="form-control" placeholder="Mumbai, Maharashtra, India">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Website Domain</label>
+                    <input type="text" id="setting_website_url" data-setting-key="website_url" class="form-control" placeholder="www.omthadkar.com">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media & Footer -->
+            <div class="admin-card mb-4">
+              <div class="admin-card-header">
+                <h5 class="admin-card-title">Social Media & Footer</h5>
+              </div>
+              <div class="admin-card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Instagram Handle</label>
+                    <input type="text" id="setting_instagram_handle" data-setting-key="instagram_handle" class="form-control" placeholder="@OMTHADKAR_ART">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-uppercase">Instagram URL</label>
+                    <input type="url" id="setting_instagram_url" data-setting-key="instagram_url" class="form-control" placeholder="https://www.instagram.com/omthadkar_art/?hl=en">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-uppercase">Facebook URL</label>
+                    <input type="url" id="setting_facebook_url" data-setting-key="facebook_url" class="form-control" placeholder="https://www.facebook.com/omthadkarart/">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-uppercase">X (Twitter) URL</label>
+                    <input type="url" id="setting_x_url" data-setting-key="x_url" class="form-control" placeholder="https://x.com/omthadkar_art">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold text-uppercase">LinkedIn URL</label>
+                    <input type="url" id="setting_linkedin_url" data-setting-key="linkedin_url" class="form-control" placeholder="https://www.linkedin.com/in/om-thadkar-b63204144/">
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold text-uppercase">Footer About Snippet</label>
+                    <textarea id="setting_footer_about" data-setting-key="footer_about" rows="2" class="form-control"></textarea>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold text-uppercase">Footer Copyright Notice</label>
+                    <input type="text" id="setting_footer_copyright" data-setting-key="footer_copyright" class="form-control">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-admin-dark w-100 py-3 mb-5">
+              <i class="fa-solid fa-floppy-disk me-2"></i> Save Website Settings
+            </button>
+          </form>
+        </div>
+
+        <!-- Visual Asset Uploaders (Hero & Logo) -->
+        <div class="col-lg-4">
+          <!-- Hero Image Management -->
+          <div class="admin-card mb-4">
+            <div class="admin-card-header">
+              <h5 class="admin-card-title">Homepage Hero Artwork</h5>
+            </div>
+            <div class="admin-card-body">
+              <div class="p-2 border bg-dark text-center mb-3">
+                <img src="/images/hero-art.jpg" id="heroImageCurrentPreview" alt="Hero Artwork" class="img-fluid" style="max-height: 140px; object-fit: cover;">
+              </div>
+              <p class="small text-muted mb-3">
+                First artwork image extracted from catalogue. You can upload an updated panoramic piece below:
+              </p>
+              <form id="heroUploadForm">
+                <input type="file" id="heroImageFileInput" class="form-control form-control-sm mb-2" accept="image/*" required>
+                <button type="submit" class="btn btn-sm btn-outline-dark w-100 rounded-0">
+                  <i class="fa-solid fa-upload me-1"></i> Upload New Hero Image
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Official Website Logo Management -->
+          <div class="admin-card mb-4">
+            <div class="admin-card-header">
+              <h5 class="admin-card-title">Official Signature Logo</h5>
+            </div>
+            <div class="admin-card-body">
+              <div class="p-3 border bg-white text-center mb-3">
+                <img src="/images/om-thadkar-signature-logo.png" id="logoImageCurrentPreview" alt="Official Logo" style="height: 48px; object-fit: contain;">
+              </div>
+              <p class="small text-muted mb-3">
+                Authentic handwritten Om Thadkar signature. Displayed across navbar, footer, and login with a crisp white background.
+              </p>
+              <form id="logoUploadForm">
+                <input type="file" id="logoFileInput" class="form-control form-control-sm mb-2" accept="image/*" required>
+                <button type="submit" class="btn btn-sm btn-outline-dark w-100 rounded-0">
+                  <i class="fa-solid fa-upload me-1"></i> Upload Replacement Logo
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Quick Tip Card -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h5 class="admin-card-title"><i class="fa-regular fa-lightbulb me-1"></i> Live Sync Note</h5>
+            </div>
+            <div class="admin-card-body small text-muted">
+              Every setting and image uploaded in this panel is saved directly into the MySQL database and uploads directory, instantaneously updating the public website upon reload.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/admin/js/admin-auth.js"></script>
+  <script src="/admin/js/admin-settings.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artwork Gallery – Om Thadkar | Charcoal Fine Art</title>
+  
+  <meta name="description" content="Explore the complete fine art collection of Om Thadkar. 17 original contemporary charcoal and pencil drawings on paper and linen canvas.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/images/om-thadkar-signature-logo.png">
+
+    <!-- Google Fonts: Roboto & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/trajan-pro" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Theme CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="paper-texture">
+
+  <!-- ================= TOP NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-artist sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand py-0 me-4" href="/" title="Om Thadkar Charcoal Fine Art">
+        <div class="artist-logo-box">
+          <img src="/images/om-thadkar-signature-logo.png" alt="Om Thadkar Official Signature" class="artist-logo-img" data-setting="website_logo">
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#artistNavbar" aria-controls="artistNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars-staggered fa-lg text-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="artistNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/exhibition">Exhibition</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="/contact" class="btn btn-charcoal-nav d-none d-md-inline-block">
+            Inquire / Acquire
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= GALLERY HEADER BANNER ================= -->
+  <header class="py-5 bg-white border-bottom text-center">
+    <div class="container">
+      <span class="section-tag">CATALOGUE RAISONNÉ</span>
+      <h1 class="section-title mb-3">Original Artwork Gallery</h1>
+      <p class="section-subtitle">
+        Extracted directly from Om Thadkar's official catalogue monograph. Original charcoal and graphite pencil works executed on archival white paper and fine Belgian linen canvas.
+      </p>
+    </div>
+  </header>
+
+  <!-- ================= GALLERY CONTROLS & FILTER BAR ================= -->
+  <section class="py-4 border-bottom bg-paper-light">
+    <div class="container">
+      <!-- Category Filter Pills -->
+      <div class="filter-bar" id="categoryFilters">
+        <!-- Dynamically loaded categories -->
+      </div>
+
+      <!-- Secondary Controls: Search & Year Select -->
+      <div class="row align-items-center justify-content-between g-3 mt-1">
+        <div class="col-md-5 col-lg-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 rounded-0 text-muted">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input type="text" class="form-control bg-white border-start-0 rounded-0" id="gallerySearchInput" placeholder="Search by title, medium, theme...">
+          </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3 text-md-center">
+          <span class="badge bg-dark text-white rounded-0 px-3 py-2 font-display text-uppercase" id="galleryCountBadge" style="letter-spacing:0.12em; color:#ffffff !important; background-color:#0a0a0a !important;">17 Artworks Displayed</span>
+        </div>
+
+        <div class="col-md-3 col-lg-3">
+          <select class="form-select rounded-0 bg-white" id="yearFilterSelect" aria-label="Filter by Year">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ARTWORKS GRID ================= -->
+  <section class="py-5 paper-texture">
+    <div class="container">
+      <div class="row g-4" id="galleryGrid">
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="spiritual-divine" data-year="2020">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(1)">
+              <img src="/uploads/artworks/the-devotion-2020.jpg" alt="The Devotion - 2020 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Spiritual & Divine
+                  </span>
+                  <span class="artwork-dims">36" x 48"</span>
+                </div>
+                <h4 class="artwork-title mb-1">The Devotion</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(1)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=1&artwork_title=The%20Devotion" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="music-expression" data-year="2017">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(2)">
+              <img src="/uploads/artworks/naad-2017.jpg" alt="Naad - 2017 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Music & Expression
+                  </span>
+                  <span class="artwork-dims">45" x 40"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Naad</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(2)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=2&artwork_title=Naad" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="music-expression" data-year="2019">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(3)">
+              <img src="/uploads/artworks/naaz-2019.jpg" alt="Naaz - 2019 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Music & Expression
+                  </span>
+                  <span class="artwork-dims">36" x 48"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Naaz</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(3)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=3&artwork_title=Naaz" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="wild-spirit-equine" data-year="2022">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(4)">
+              <img src="/uploads/artworks/grace-2022.jpg" alt="Grace - 2022 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Wild Spirit & Equine
+                  </span>
+                  <span class="artwork-dims">44" x 34"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Grace</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(4)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=4&artwork_title=Grace" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="wild-spirit-equine" data-year="2025">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(5)">
+              <img src="/uploads/artworks/mighty-rush-2025.png" alt="Mighty Rush - 2025 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Wild Spirit & Equine
+                  </span>
+                  <span class="artwork-dims">36" x 48"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Mighty Rush</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on Linen Canvas</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(5)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=5&artwork_title=Mighty%20Rush" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="music-expression" data-year="2022">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(6)">
+              <img src="/uploads/artworks/euphonic-2022.jpg" alt="Euphonic - 2022 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Music & Expression
+                  </span>
+                  <span class="artwork-dims">36" x 48"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Euphonic</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(6)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=6&artwork_title=Euphonic" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="spiritual-divine" data-year="2018">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(7)">
+              <img src="/uploads/artworks/mauli-2018.jpg" alt="Mauli - 2018 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Spiritual & Divine
+                  </span>
+                  <span class="artwork-dims">33" x 27"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Mauli</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(7)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=7&artwork_title=Mauli" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="wild-spirit-equine" data-year="2023">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(8)">
+              <img src="/uploads/artworks/the-stallion-2023.png" alt="The Stallion - 2023 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Wild Spirit & Equine
+                  </span>
+                  <span class="artwork-dims">36" x 48"</span>
+                </div>
+                <h4 class="artwork-title mb-1">The Stallion</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(8)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=8&artwork_title=The%20Stallion" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="nature-wildlife" data-year="2024">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(9)">
+              <img src="/uploads/artworks/the-temptation-2024.jpg" alt="The Temptation - 2024 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Nature & Wildlife
+                  </span>
+                  <span class="artwork-dims">18" x 18"</span>
+                </div>
+                <h4 class="artwork-title mb-1">The Temptation</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(9)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=9&artwork_title=The%20Temptation" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="nature-wildlife" data-year="2024">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(10)">
+              <img src="/uploads/artworks/haze-2024.jpg" alt="Haze - 2024 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Nature & Wildlife
+                  </span>
+                  <span class="artwork-dims">24" x 36"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Haze</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on Linen Canvas</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(10)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=10&artwork_title=Haze" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="music-expression" data-year="2023">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(11)">
+              <img src="/uploads/artworks/taal-2023.png" alt="Taal - 2023 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Music & Expression
+                  </span>
+                  <span class="artwork-dims">24" x 36"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Taal</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(11)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=11&artwork_title=Taal" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="wild-spirit-equine" data-year="2024">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(12)">
+              <img src="/uploads/artworks/vigor-2024.png" alt="Vigor - 2024 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Wild Spirit & Equine
+                  </span>
+                  <span class="artwork-dims">24" x 36"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Vigor</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on Linen Canvas</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(12)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=12&artwork_title=Vigor" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="spiritual-divine" data-year="2020">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(13)">
+              <img src="/uploads/artworks/maharaj-2020.jpg" alt="Maharaj - 2020 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Spiritual & Divine
+                  </span>
+                  <span class="artwork-dims">36" x 48"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Maharaj</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(13)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=13&artwork_title=Maharaj" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="spiritual-divine" data-year="2024">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(14)">
+              <img src="/uploads/artworks/shambhu-2024.jpg" alt="Shambhu - 2024 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Spiritual & Divine
+                  </span>
+                  <span class="artwork-dims">24" x 36"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Shambhu</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(14)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=14&artwork_title=Shambhu" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="nature-wildlife" data-year="2024">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(15)">
+              <img src="/uploads/artworks/gajraaj-2024.jpg" alt="Gajraaj - 2024 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Nature & Wildlife
+                  </span>
+                  <span class="artwork-dims">40" x 50"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Gajraaj</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on Linen Canvas</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(15)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=15&artwork_title=Gajraaj" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="wild-spirit-equine" data-year="2025">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(16)">
+              <img src="/uploads/artworks/spirit-unbound-2025.jpg" alt="Spirit Unbound - 2025 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Wild Spirit & Equine
+                  </span>
+                  <span class="artwork-dims">36" x 36"</span>
+                </div>
+                <h4 class="artwork-title mb-1">Spirit Unbound</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on Linen Canvas</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(16)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=16&artwork_title=Spirit%20Unbound" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 gallery-art-item" data-cat="series-horizons" data-year="2019">
+          <div class="artwork-card">
+            <div class="artwork-thumb-wrap" onclick="openArtworkModal(17)">
+              <img src="/uploads/artworks/the-diamond-spectrum-2019.jpg" alt="The Diamond Spectrum - 2019 by Om Thadkar" loading="lazy">
+              <div class="artwork-hover-overlay">
+                <span class="btn-view-art"><i class="fa-regular fa-eye me-1"></i> View Full Piece</span>
+              </div>
+            </div>
+            <div class="artwork-info">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="text-muted small text-uppercase" style="font-size:0.75rem; letter-spacing:0.1em;">
+                    Series & Horizons
+                  </span>
+                  <span class="artwork-dims">24" x 36" each</span>
+                </div>
+                <h4 class="artwork-title mb-1">The Diamond Spectrum</h4>
+                <div class="artwork-meta-line small">Charcoal Pencils on White Paper</div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <button class="btn btn-sm btn-dark rounded-0 px-3" onclick="openArtworkModal(17)">
+                  Details
+                </button>
+                <a href="/contact?artwork_id=17&artwork_title=The%20Diamond%20Spectrum" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Inquire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-artist">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="/" class="d-inline-block text-decoration-none">
+            <div class="footer-logo-box">
+              <img src="/images/om-thadkar-signature-logo.png" alt="Om Thadkar Signature" class="footer-logo-img" data-setting="website_logo">
+            </div>
+          </a>
+          <p class="text-silver small mt-3" data-setting="footer_about">
+            Om Thadkar is a contemporary charcoal artist based in Mumbai. Reviving the archaic medium of charcoal and graphite with meticulous emotion, hyper-realistic precision, and visual harmony.
+          </p>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+            <a href="https://www.instagram.com/omthadkar_art/?hl=en" target="_blank" rel="noopener" class="footer-social-icon social-instagram fs-5" title="Instagram" data-setting="instagram_url">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/919922233551" target="_blank" rel="noopener" class="footer-social-icon social-whatsapp fs-5" title="WhatsApp" data-setting="whatsapp_url">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/omthadkarart/" target="_blank" rel="noopener" class="footer-social-icon social-facebook fs-5" title="Facebook" data-setting="facebook_url">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://x.com/omthadkar_art" target="_blank" rel="noopener" class="footer-social-icon social-x fs-5" title="X (Twitter)" data-setting="x_url">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/om-thadkar-b63204144/" target="_blank" rel="noopener" class="footer-social-icon social-linkedin fs-5" title="LinkedIn" data-setting="linkedin_url">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:info@omthadkarart.com" class="footer-social-icon social-email fs-5" title="Email">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+            <a href="tel:+919922885557" class="footer-social-icon social-phone fs-5" title="Phone">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5 class="footer-heading">Navigation</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="footer-link">Home</a></li>
+            <li><a href="/about" class="footer-link">About Us</a></li>
+            <li><a href="/gallery" class="footer-link">Gallery</a></li>
+            <li><a href="/exhibition" class="footer-link">Exhibitions</a></li>
+            <li><a href="/contact" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h5 class="footer-heading">Studio Direct</h5>
+          <p class="small text-silver mb-2">
+            <i class="fa-solid fa-phone me-2 text-white"></i> 
+            <a href="tel:+919922885557" class="text-silver text-decoration-none" data-setting="contact_number">+91 9922885557</a>
+          </p>
+          <p class="small text-silver mb-2">
+            <i class="fa-brands fa-whatsapp me-2 text-whatsapp"></i>
+            <a href="https://wa.me/919922233551" target="_blank" rel="noopener" class="text-silver text-decoration-none" data-setting="whatsapp_number">+91 9922233551</a>
+          </p>
+          <p class="small text-silver mb-2">
+            <i class="fa-solid fa-globe me-2 text-white"></i> 
+            <span data-setting="website_url">www.omthadkar.com</span>
+          </p>
+          <p class="small text-silver mb-0">
+            <i class="fa-solid fa-location-dot me-2 text-white"></i> 
+            <span data-setting="contact_location">Mumbai, Maharashtra, India</span>
+          </p>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-3 text-lg-end">
+          <h5 class="footer-heading">Instagram Official</h5>
+          <div class="qr-card-footer mb-2">
+            <img src="/images/instagram-qr.jpg" alt="Instagram @OMTHADKAR_ART QR Code" data-setting="instagram_qr">
+          </div>
+          <div class="small text-silver" data-setting="instagram_handle">@OMTHADKAR_ART</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-0" data-setting="footer_copyright">
+          © 2026 <span class="font-om-thadkar">O<span class="name-sub">M</span> T<span class="name-sub">HADKAR</span></span>. All rights reserved. Designed &amp; Developed by <a href="https://www.techleaper.com" target="_blank" rel="noopener noreferrer">TechLeaper</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= ARTWORK LIGHTBOX MODAL ================= -->
+  <div class="modal fade modal-artwork" id="artworkLightboxModal" tabindex="-1" aria-labelledby="modalArtworkTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom border-secondary">
+          <h5 class="modal-title font-display text-white" id="modalArtworkTitle">Artwork Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-lg-8">
+              <div class="lightbox-image-container">
+                <img src="" id="modalArtworkImg" alt="Enlarged Artwork" class="img-fluid">
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="lightbox-details h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="badge bg-secondary mb-2" id="modalArtworkCat">Charcoal Fine Art</span>
+                  <div class="text-silver small mb-3">Year: <strong class="text-white" id="modalArtworkYear">2025</strong></div>
+                  
+                  <div class="mb-3">
+                    <label class="text-secondary small text-uppercase letter-spacing-1 d-block">Medium</label>
+                    <div class="text-white" id="modalArtworkMedium">Charcoal Pencils on Paper</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="text-secondary small text-uppercase letter-spacing-1 d-block">Dimensions</label>
+                    <div class="text-white fs-5" id="modalArtworkDims">36" x 48"</div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="text-secondary small text-uppercase letter-spacing-1 d-block">Artist Statement / Description</label>
+                    <p class="text-silver small" id="modalArtworkDesc"></p>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-top border-secondary">
+                  <a href="/contact" id="modalInquireBtn" class="btn btn-charcoal-primary w-100 mb-2">
+                    Inquire About This Piece
+                  </a>
+                  <button type="button" class="btn btn-outline-secondary w-100 rounded-0" data-bs-dismiss="modal">
+                    Close Preview
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,41 @@
+﻿# Dependencies
+node_modules/
+package-lock.json.bak
+
+# Environment & Credentials
+.env
+.env.local
+.env.*.local
+
+# Archives & Large Zips
+*.zip
+*.tar.gz
+*.rar
+deploy_cpanel.zip
+cpanel_changed_files_only.zip
+
+# SQLite runtime files
+database/*.sqlite
+database/*.sqlite-shm
+database/*.sqlite-wal
+*.sqlite
+*.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# IDE & Editor folders
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

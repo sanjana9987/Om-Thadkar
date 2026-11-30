@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquiries & Messages – Om Thadkar Admin</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/images/om-thadkar-signature-logo.png">
+
+    <!-- Google Fonts: Roboto & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/trajan-pro" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Admin Theme CSS -->
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-brand">
+      <a href="/" target="_blank" title="View Public Portfolio">
+        <div class="admin-sidebar-logo-box">
+          <img src="/images/om-thadkar-signature-logo.png" alt="Om Thadkar Logo" class="admin-sidebar-logo-img">
+        </div>
+      </a>
+      <div class="text-secondary small mt-2 letter-spacing-1 text-uppercase" style="font-size:0.7rem;">Artist Portal</div>
+    </div>
+
+    <div class="admin-sidebar-menu">
+      <div class="sidebar-heading">Core Management</div>
+      <a href="/admin" class="sidebar-nav-link">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+      <a href="/admin/gallery" class="sidebar-nav-link">
+        <i class="fa-solid fa-palette"></i> Gallery & Artworks
+      </a>
+      <a href="/admin/exhibitions" class="sidebar-nav-link">
+        <i class="fa-solid fa-building-columns"></i> Exhibitions
+      </a>
+      <a href="/admin/enquiries" class="sidebar-nav-link active">
+        <i class="fa-solid fa-envelope-open-text"></i> Enquiries & Messages
+      </a>
+
+      <div class="sidebar-heading mt-3">Configuration</div>
+      <a href="/admin/settings" class="sidebar-nav-link">
+        <i class="fa-solid fa-sliders"></i> Website Settings
+      </a>
+
+      <div class="sidebar-heading mt-3">Quick Navigation</div>
+      <a href="/" target="_blank" class="sidebar-nav-link">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Public Website
+      </a>
+      <a href="javascript:void(0)" onclick="logoutAdmin()" class="sidebar-nav-link text-danger mt-3">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN WRAPPER ================= -->
+  <div class="admin-main-wrapper">
+    <header class="admin-top-header">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" onclick="document.getElementById('adminSidebar').classList.toggle('show')">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h4 class="mb-0 fs-5 fw-semibold text-dark">Collector Enquiries & Contact Messages</h4>
+      </div>
+
+      <span class="badge bg-dark rounded-0 px-3 py-2 font-display" id="enquiriesCountBadge">Loading...</span>
+    </header>
+
+    <main class="admin-page-content">
+      <div class="admin-card">
+        <div class="admin-card-header flex-wrap gap-3">
+          <!-- Filter Buttons -->
+          <div class="btn-group btn-group-sm" role="group">
+            <button type="button" class="btn btn-outline-dark active" data-enquiry-filter="all">All Messages</button>
+            <button type="button" class="btn btn-outline-dark" data-enquiry-filter="unread">Unread / New</button>
+            <button type="button" class="btn btn-outline-dark" data-enquiry-filter="read">Read Archive</button>
+          </div>
+
+          <!-- Search -->
+          <div style="min-width: 260px;">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input type="text" class="form-control border-start-0" id="adminEnquirySearch" placeholder="Search by name, email, query...">
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card-body p-0">
+          <div class="table-responsive">
+            <table class="table admin-table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th style="min-width: 180px;">Sender</th>
+                  <th style="min-width: 180px;">Subject / Artwork</th>
+                  <th style="min-width: 240px;">Message Preview</th>
+                  <th style="min-width: 110px;">Received Date</th>
+                  <th style="min-width: 90px;">Status</th>
+                  <th class="text-end" style="min-width: 230px; white-space: nowrap;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="enquiriesTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= VIEW ENQUIRY DETAIL MODAL ================= -->
+  <div class="modal fade" id="enquiryDetailModal" tabindex="-1" aria-labelledby="modalEnqTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-display text-dark" id="modalEnqTitle">Collector Enquiry Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="text-muted small text-uppercase">Sender Name</label>
+              <h5 class="fw-semibold text-dark" id="modalEnqName"></h5>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small text-uppercase">Received Date</label>
+              <div class="text-dark small" id="modalEnqDate"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small text-uppercase">Email Address</label>
+              <div><a href="" id="modalEnqEmail" class="text-dark fw-medium"></a></div>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small text-uppercase">Phone Number</label>
+              <div><a href="" id="modalEnqPhone" class="text-dark fw-medium"></a></div>
+            </div>
+          </div>
+
+          <div id="modalEnqArtworkInfo" class="mb-3 d-none"></div>
+
+          <div class="mb-3">
+            <label class="text-muted small text-uppercase">Subject</label>
+            <div class="fw-semibold text-dark" id="modalEnqSubject"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="text-muted small text-uppercase">Full Message</label>
+            <div class="p-3 bg-light border rounded text-dark" id="modalEnqText" style="white-space: pre-wrap; line-height: 1.7;"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary rounded-0" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/admin/js/admin-auth.js"></script>
+  <script src="/admin/js/admin-enquiries.js"></script>
+</body>
+</html>
+

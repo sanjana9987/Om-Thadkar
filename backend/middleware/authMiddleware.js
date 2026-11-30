@@ -1,0 +1,55 @@
+const jwt = require('jsonwebtoken');
+const pool = require('../config/db');
+
+const JWT_SECRET = process.env.JWT_SECRET || 'om_thadkar_secret_2026';
+
+async function authenticateAdmin(req, res, next) {
+  try {
+    // Check standard authorization header as well as Apache/cPanel proxy headers
+    const authHeader = req.headers.authorization 
+      || req.headers['x-http-authorization'] 
+      || req.headers['http_authorization'];
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required. No token provided.'
+      });
+    }
+
+    const token = authHeader.split(' ')[1];
+    let decoded;
+    try {
+      decoded = jwt.verify(token, JWT_SECRET);
+    } catch (err) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid or expired token. Please log in again.'
+      });
+    }
+
+    const [rows] = await pool.query(
+      'SELECT id, username, email, full_name, role FROM admins WHERE id = ?',
+      [decoded.id]
+    );
+
+    if (rows.length === 0) {
+      return res.status(401).json({
+        success: false,
+        message: 'Admin account not found or deactivated.'
+      });
+    }
+
+    req.admin = rows[0];
+    next();
+  } catch (error) {
+    console.error('[Auth Middleware] Error:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Server error during authentication verification.'
+    });
+  }
+}
+
+module.exports = { authenticateAdmin };
+

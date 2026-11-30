@@ -1,0 +1,694 @@
+/* ====================================================================
+   OM THADKAR ADMIN PANEL STYLESHEET
+   Charcoal Minimalist Luxury Theme
+   Primary Font: Roboto (Preserving Trajan / Cinzel for 'Om Thadkar')
+   ==================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700&family=Cinzel:wght@400;600&display=swap');
+
+@font-face {
+  font-family: 'Trajan Pro';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Trajan Pro Regular'), local('Trajan Pro'), local('TrajanPro-Regular'),
+       url('/fonts/TrajanPro-Regular.woff') format('woff'),
+       url('https://fonts.cdnfonts.com/s/14928/TrajanPro-Regular.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Trajan Pro Regular';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Trajan Pro Regular'), local('Trajan Pro'), local('TrajanPro-Regular'),
+       url('/fonts/TrajanPro-Regular.woff') format('woff'),
+       url('https://fonts.cdnfonts.com/s/14928/TrajanPro-Regular.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Trajan Pro';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Trajan Pro Bold'), local('TrajanPro-Bold'),
+       url('/fonts/TrajanPro-Bold.woff') format('woff'),
+       url('https://fonts.cdnfonts.com/s/14928/TrajanPro-Bold.woff') format('woff');
+  font-display: swap;
+}
+
+:root {
+  --admin-black: #0c0c0c;
+  --admin-sidebar-bg: #141414;
+  --admin-sidebar-hover: #1f1f1f;
+  --admin-header-bg: #ffffff;
+  --admin-body-bg: #f5f6f8;
+  --admin-card-bg: #ffffff;
+  --admin-border: #e3e6eb;
+  --admin-text-main: #1f2937;
+  --admin-text-muted: #6b7280;
+  --admin-primary: #111827;
+  --admin-accent: #374151;
+
+  --font-om-thadkar: 'Trajan Pro', 'Trajan Pro Regular', 'Cinzel', Georgia, serif;
+  --font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-trajan: var(--font-roboto);
+  --font-serif: var(--font-roboto);
+  --font-sans: var(--font-roboto);
+  --transition-fast: all 0.25s ease;
+}
+
+body.admin-body, body.admin-login-body {
+  font-family: var(--font-roboto);
+  background-color: var(--admin-body-bg);
+  color: var(--admin-text-main);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6,
+.admin-card-title, .sidebar-heading, .sidebar-nav-link,
+.stat-card-label, .stat-card-value,
+.btn-admin-dark, .btn-admin-primary, .btn-admin-secondary,
+.admin-table th {
+  font-family: var(--font-roboto);
+}
+
+.artist-brand-title,
+.sidebar-brand-name,
+.font-om-thadkar {
+  font-family: var(--font-om-thadkar) !important;
+}
+
+/* Ensure Font Awesome icons always use Font Awesome font family and never get overridden */
+i, [class*="fa-"], .fa, .fa-solid, .fa-regular, .fa-brands {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--admin-sidebar-bg);
+  color: #e5e7eb;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-fast);
+  border-right: 1px solid #262626;
+}
+
+.admin-sidebar-brand {
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.admin-sidebar-logo-box {
+  background: transparent;
+  padding: 0;
+  border: none;
+  display: inline-block;
+}
+
+.admin-sidebar-logo-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.admin-sidebar-menu {
+  padding: 1.25rem 0.75rem;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.sidebar-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6b7280;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #9ca3af;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-nav-link:hover {
+  background-color: var(--admin-sidebar-hover);
+  color: #ffffff;
+}
+
+.sidebar-nav-link.active {
+  background-color: #242424;
+  color: #ffffff;
+  font-weight: 600;
+  border-left: 3px solid #ffffff;
+}
+
+.sidebar-nav-link i {
+  width: 20px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* Main Layout */
+.admin-main-wrapper {
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+  .admin-sidebar.show {
+    transform: translateX(0);
+  }
+  .admin-main-wrapper {
+    margin-left: 0;
+  }
+}
+
+/* Header Navbar */
+.admin-top-header {
+  height: 58px;
+  background-color: var(--admin-header-bg);
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.admin-page-content {
+  padding: 1.5rem 1.5rem;
+  flex-grow: 1;
+}
+
+/* Minimalist Stat Cards */
+.stat-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.stat-card-link:hover .stat-card {
+  border-color: #111827;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 1.15rem 1.35rem;
+  transition: all 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stat-card-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.stat-card-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+  margin: 0;
+}
+
+/* Backward compatibility for other admin pages */
+.admin-stat-card {
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-stat-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  border-color: #111827;
+}
+
+.stat-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 4px;
+  background: #111827;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Action Toolbar */
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-admin-primary {
+  background-color: #111827;
+  color: #ffffff !important;
+  border: 1px solid #111827;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.5rem 1.15rem;
+  border-radius: 3px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.btn-admin-primary:hover {
+  background-color: #000000;
+  border-color: #000000;
+  transform: translateY(-1px);
+}
+
+.btn-admin-secondary {
+  background-color: #ffffff;
+  color: #111827 !important;
+  border: 1px solid #d1d5db;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.5rem 1.15rem;
+  border-radius: 3px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.btn-admin-secondary:hover {
+  background-color: #f9fafb;
+  border-color: #111827;
+  color: #000000 !important;
+}
+
+/* Minimal Admin Cards */
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  margin-bottom: 2rem;
+}
+
+.admin-card-header {
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-card-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin: 0;
+  color: #111827;
+}
+
+.admin-card-body {
+  padding: 1.5rem;
+}
+
+/* Tables */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  font-weight: 600;
+  background-color: #fafafa;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.9rem 1.25rem;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.95rem 1.25rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.88rem;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #fbfbfb;
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+  text-align: center;
+}
+
+.status-pill.unread {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.status-pill.read {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+
+/* Compact Table Action Buttons */
+.btn-table-action {
+  font-family: var(--font-trajan), serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-block;
+  transition: all 0.15s ease;
+  line-height: 1.2;
+}
+
+.btn-table-action.primary {
+  background-color: transparent;
+  border: 1px solid #111827;
+  color: #111827;
+}
+
+.btn-table-action.primary:hover {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.btn-table-action.secondary {
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  color: #6b7280;
+}
+
+.btn-table-action.secondary:hover {
+  border-color: #111827;
+  color: #111827;
+}
+
+/* ====================================================================
+   ENQUIRIES & MESSAGES TABLE ACTIONS
+   Clean, spacious, aligned action toolbar
+   ==================================================================== */
+.enquiry-actions-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.btn-enquiry-action {
+  font-family: var(--font-trajan), serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.38rem 0.75rem;
+  border-radius: 2px;
+  line-height: 1.25;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-enquiry-view {
+  background-color: transparent;
+  border: 1px solid #111827;
+  color: #111827;
+}
+
+.btn-enquiry-view:hover {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.btn-enquiry-toggle {
+  min-width: 98px;
+  text-align: center;
+}
+
+.btn-enquiry-toggle.mark-read {
+  background-color: #111827;
+  border: 1px solid #111827;
+  color: #ffffff;
+}
+
+.btn-enquiry-toggle.mark-read:hover {
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-enquiry-toggle.mark-unread {
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  color: #4b5563;
+}
+
+.btn-enquiry-toggle.mark-unread:hover {
+  border-color: #111827;
+  color: #111827;
+  background-color: #f9fafb;
+}
+
+.btn-enquiry-delete {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid #fecaca;
+  color: #ef4444;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-enquiry-delete:hover {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #b91c1c;
+}
+
+.enquiry-row-animating {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/* Category List & Tiles Breakdown */
+.category-tile {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 1.15rem 1.25rem;
+  transition: all 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.category-tile:hover {
+  border-color: #111827;
+  background-color: #fbfbfb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.category-tile-name {
+  font-family: var(--font-trajan), serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.category-tile-count {
+  font-size: 0.72rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.category-item:first-child {
+  padding-top: 0;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.category-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.category-count {
+  font-size: 0.75rem;
+  color: #374151;
+  background-color: #f3f4f6;
+  padding: 0.2rem 0.65rem;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.artwork-table-thumb {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background-color: #111;
+}
+
+/* Buttons */
+.btn-admin-dark {
+  background-color: #111827;
+  color: #ffffff;
+  border: 1px solid #111827;
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.btn-admin-dark:hover {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+/* Login Page Specific */
+.admin-login-body {
+  background: #111111;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  padding: 2.5rem 2.25rem;
+  text-align: center;
+}
+
+.admin-login-logo-box {
+  background: transparent;
+  padding: 0;
+  display: inline-block;
+  border: none;
+  box-shadow: none;
+  margin-bottom: 1.5rem;
+}
+
+.admin-login-logo-img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+

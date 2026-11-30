@@ -1,0 +1,21 @@
+# ====================================================================
+# OM THADKAR ARTIST PORTFOLIO - CPANEL APACHE CONFIGURATION
+# ====================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Ensure Authorization header reaches Node.js / Express backend for JWT auth
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Fallback Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+

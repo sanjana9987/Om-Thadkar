@@ -1,0 +1,16 @@
+Created At: 2026-11-20T19:54:18+05:30
+Completed At: 2026-11-20T19:54:18+05:30
+Created At: 2026-11-20T19:54:18+05:30
+Completed At: 2026-11-20T19:54:18+05:30
+Showing lines 360-370 of 487
+360:                 <a href="tel:+919922885557" class="text-dark fw-bold text-decoration-none" data-setting="contact_number">+91 9922885557</a>
+361:               </li>
+362:               <li class="mb-3 d-flex align-items-center gap-2">
+363:                 <i class="fa-regular fa-envelope text-dark"></i>
+364:                 <a href="mailto:omthadkarart@gmail.com" class="text-dark fw-bold text-decoration-none" data-setting="contact_email">omthadkarart@gmail.com</a>
+365:               </li>
+366:               <li class="mb-3 d-flex align-items-center gap-2">
+367:                 <i class="fa-solid fa-location-dot text-dark"></i>
+368:                 <span class="text-secondary" data-setting="contact_location">Mumbai & Latur, Maharashtra, India</span>
+369:               </li>
+370:               <li class="d-flex align-items-center gap-2">
