@@ -1,0 +1,942 @@
+﻿<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exhibitions – Om Thadkar | Curated Solo &amp; Group Shows</title>
+  
+  <meta name="description" content="Chronicle of international and national art exhibitions by contemporary charcoal artist Om Thadkar. Dubai, Mumbai, Delhi, Hyderabad, Bengaluru, Pune.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/images/om-thadkar-signature-logo.png">
+
+    <!-- Google Fonts: Roboto & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700&amp;family=Cinzel:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/trajan-pro" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Theme CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="paper-texture">
+
+  <!-- ================= TOP NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-artist sticky-top">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand py-0 me-4" href="/" title="Om Thadkar Charcoal Fine Art">
+        <div class="artist-logo-box">
+          <img src="/uploads/logo/om-thadkar-signature-logo.png?v=1796023421050" alt="Om Thadkar Official Signature" class="artist-logo-img" data-setting="website_logo">
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#artistNavbar" aria-controls="artistNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars-staggered fa-lg text-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="artistNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/gallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/exhibition">Exhibition</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact Us</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="/gallery" class="btn btn-charcoal-nav d-none d-md-inline-block">
+            Explore Works
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= EXHIBITION HEADER BANNER ================= -->
+  <header class="py-5 bg-white border-bottom text-center">
+    <div class="container">
+      <span class="section-tag">CURATED HISTORY</span>
+      <h1 class="section-title mb-3">Exhibitions &amp; Art Fairs</h1>
+      <p class="section-subtitle">
+        Documenting Om Thadkar's major solo showcases, museum features, and prestigious art fair appearances across the Middle East and India since 2012.
+      </p>
+    </div>
+  </header>
+
+  <!-- ================= FILTER CONTROLS & VIEW SWITCHER ================= -->
+  <section class="py-4 border-bottom bg-paper-light">
+    <div class="container">
+      <div class="filter-bar" id="exhibitionCategoryFilters">
+    <button class="filter-btn active" data-category="all" onclick="filterExhibitions('all', this)">All Exhibitions</button>
+  
+      <button class="filter-btn " data-category="art-fair" onclick="filterExhibitions('art-fair', this)">
+        Art Fair (2)
+      </button>
+    
+      <button class="filter-btn " data-category="corporate-hospitality" onclick="filterExhibitions('corporate-hospitality', this)">
+        Corporate &amp; Hospitality (1)
+      </button>
+    
+      <button class="filter-btn " data-category="gallery-solo-group" onclick="filterExhibitions('gallery-solo-group', this)">
+        Gallery Solo/Group (4)
+      </button>
+    
+      <button class="filter-btn " data-category="international" onclick="filterExhibitions('international', this)">
+        International (1)
+      </button>
+    
+      <button class="filter-btn " data-category="national-art-fair" onclick="filterExhibitions('national-art-fair', this)">
+        National Art Fair (4)
+      </button>
+    
+      <button class="filter-btn " data-category="regional-heritage" onclick="filterExhibitions('regional-heritage', this)">
+        Regional &amp; Heritage (2)
+      </button>
+    
+      <button class="filter-btn " data-category="state-exhibition" onclick="filterExhibitions('state-exhibition', this)">
+        State Exhibition (1)
+      </button>
+    </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center g-3 mt-2">
+        <div>
+          <span class="badge bg-dark text-white rounded-0 px-3 py-2 font-display text-uppercase" id="exhibitionCountBadge" style="letter-spacing:0.12em; color:#ffffff !important; background-color:#0a0a0a !important;">15 Curated Shows</span>
+        </div>
+
+        <!-- View Switcher -->
+        <div class="btn-group" role="group" aria-label="View switch">
+          <button type="button" class="btn btn-sm btn-outline-dark rounded-0 active px-3" id="viewCardsBtn">
+            <i class="fa-solid fa-grip me-1"></i> Cards View
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-dark rounded-0 px-3" id="viewTimelineBtn">
+            <i class="fa-solid fa-timeline me-1"></i> Timeline View
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXHIBITIONS CONTENT ================= -->
+  <section class="py-5 paper-texture">
+    <div class="container">
+      <!-- 1. Card View -->
+      <div id="exhibitionsCardView">
+        <div class="row g-4" id="exhibitionsCardGrid">
+        <div class="col-md-6 col-lg-4" data-cat="international">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-world-art-dubai.jpg" alt="World Art Dubai" loading="lazy">
+              <span class="artwork-badge-year" style="top:12px; left:12px; right:auto;">Featured Show</span>
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2022 • Dubai, UAE</span>
+                <h4 class="exhibition-title">World Art Dubai</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Dubai World Trade Centre</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>April 2022</span>
+                </div>
+                <p class="exhibition-desc">Featured presentation of contemporary Indian charcoal fine art at World Art Dubai, showcasing equine vitality and grand scale pencil mastery to global collectors.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  International
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20World%20Art%20Dubai" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="national-art-fair">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-india-art-festival-mumbai.jpg" alt="India Art Festival Mumbai" loading="lazy">
+              <span class="artwork-badge-year" style="top:12px; left:12px; right:auto;">Featured Show</span>
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2018-2025 • Mumbai, India</span>
+                <h4 class="exhibition-title">India Art Festival Mumbai</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Nehru Centre, Worli</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>Annual Edition 2018 – 2025</span>
+                </div>
+                <p class="exhibition-desc">Multi-year flagship solo and curated booth exhibits at the prestigious India Art Festival Mumbai, engaging connoisseurs, patrons, and architects.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  National Art Fair
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20India%20Art%20Festival%20Mumbai" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="national-art-fair">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-india-art-festival-delhi.jpg" alt="India Art Festival Delhi" loading="lazy">
+              <span class="artwork-badge-year" style="top:12px; left:12px; right:auto;">Featured Show</span>
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2018-2025 • New Delhi, India</span>
+                <h4 class="exhibition-title">India Art Festival Delhi</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Thyagaraj Stadium</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>Annual Edition 2018 – 2025</span>
+                </div>
+                <p class="exhibition-desc">Major national presentation exhibiting large-format charcoal on linen canvas series, drawing art enthusiasts across northern India.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  National Art Fair
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20India%20Art%20Festival%20Delhi" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="national-art-fair">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-india-art-festival-hyderabad.jpg" alt="India Art Festival Hyderabad" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2024/25 • Hyderabad, India</span>
+                <h4 class="exhibition-title">India Art Festival Hyderabad</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Hitex Exhibition Centre</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2024 – 2025</span>
+                </div>
+                <p class="exhibition-desc">Showcase of spiritual and majestic wildlife charcoal collections at Hyderabad's premier contemporary art gathering.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  National Art Fair
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20India%20Art%20Festival%20Hyderabad" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="national-art-fair">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-india-art-festival-bengaluru.jpg" alt="India Art Festival Bengaluru" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2022-2024 • Bengaluru, India</span>
+                <h4 class="exhibition-title">India Art Festival Bengaluru</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Palace Grounds</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2022 – 2024</span>
+                </div>
+                <p class="exhibition-desc">Exhibition of dynamic equine compositions and figurative pencil depth in the Silicon Valley of India.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  National Art Fair
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20India%20Art%20Festival%20Bengaluru" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="art-fair">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-mumbai-art-fair.jpg" alt="Mumbai Art Fair" loading="lazy">
+              <span class="artwork-badge-year" style="top:12px; left:12px; right:auto;">Featured Show</span>
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2018-2024 • Mumbai, India</span>
+                <h4 class="exhibition-title">Mumbai Art Fair</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Nehru Centre, Worli</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2018 – 2024</span>
+                </div>
+                <p class="exhibition-desc">Celebrated annual presence at the Mumbai Art Fair, featuring spiritual iconography, heritage expressions, and archaic charcoal medium revival.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Art Fair
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Mumbai%20Art%20Fair" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="art-fair">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-the-haat-of-art-mumbai.jpg" alt="The Haat of Art Mumbai" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2023 • Mumbai, India</span>
+                <h4 class="exhibition-title">The Haat of Art Mumbai</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Nesco Exhibition Centre, Goregaon</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>November 2023</span>
+                </div>
+                <p class="exhibition-desc">Curated selection highlighting rhythm, classical instruments, and melodic soul rendered through hyper-detailed charcoal textures.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Art Fair
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20The%20Haat%20of%20Art%20Mumbai" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="corporate-hospitality">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-association-with-hotel-novotel-bkc.jpg" alt="Association with Hotel Novotel BKC" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2023 • Mumbai, India</span>
+                <h4 class="exhibition-title">Association with Hotel Novotel BKC</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Hotel Novotel, Bandra Kurla Complex</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2023</span>
+                </div>
+                <p class="exhibition-desc">Exclusive corporate art showcase and luxury lobby gallery collaboration in Mumbai's prime business district.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Corporate &amp; Hospitality
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Association%20with%20Hotel%20Novotel%20BKC" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="gallery-solo-group">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-pandit-bhimsen-joshi-art-gallery.jpg" alt="Pandit Bhimsen Joshi Art Gallery" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2019 • Pune, India</span>
+                <h4 class="exhibition-title">Pandit Bhimsen Joshi Art Gallery</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Pandit Bhimsen Joshi Kalagram, Aundh</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2019</span>
+                </div>
+                <p class="exhibition-desc">Exhibition celebrating musical divinity and Indian classical performing art heritage in Pune's cultural center.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Gallery Solo/Group
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Pandit%20Bhimsen%20Joshi%20Art%20Gallery" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="regional-heritage">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-shahu-smarak-bhavan-exhibition.jpg" alt="Shahu Smarak Bhavan Exhibition" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2019 • Kolhapur, India</span>
+                <h4 class="exhibition-title">Shahu Smarak Bhavan Exhibition</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Shahu Smarak Bhavan</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2019</span>
+                </div>
+                <p class="exhibition-desc">Special showcase in the historic city of Kolhapur celebrating royal heritage, Maratha legacy, and portraiture.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Regional &amp; Heritage
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Shahu%20Smarak%20Bhavan%20Exhibition" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="gallery-solo-group">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-balgandharva-art-gallery.jpg" alt="Balgandharva Art Gallery" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2018 • Pune, India</span>
+                <h4 class="exhibition-title">Balgandharva Art Gallery</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Balgandharva Rangmandir Complex, JM Road</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2018</span>
+                </div>
+                <p class="exhibition-desc">Renowned exhibition in historic Balgandharva gallery, displaying deep devotion and Saint Tukaram / Vithoba motifs.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Gallery Solo/Group
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Balgandharva%20Art%20Gallery" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="gallery-solo-group">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-kalavishwa-raja-ravi-verma-art-gallery.jpg" alt="Kalavishwa, Raja Ravi Verma Art Gallery" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2017/18 • Pune, India</span>
+                <h4 class="exhibition-title">Kalavishwa, Raja Ravi Verma Art Gallery</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Raja Ravi Verma Art Gallery, Ghole Road</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2017 – 2018</span>
+                </div>
+                <p class="exhibition-desc">Critically acclaimed two-year exhibition series in homage to master Indian realism, presented at Raja Ravi Verma Gallery.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Gallery Solo/Group
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Kalavishwa%2C%20Raja%20Ravi%20Verma%20Art%20Gallery" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="gallery-solo-group">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-dd-neroy-art-gallery.jpg" alt="DD Neroy Art Gallery" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2018 • Mumbai, India</span>
+                <h4 class="exhibition-title">DD Neroy Art Gallery</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>DD Neroy Gallery, Chowpatty</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2018</span>
+                </div>
+                <p class="exhibition-desc">Curated collection of panoramic landscapes and figurative fine art in South Mumbai's prestigious arts district.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Gallery Solo/Group
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20DD%20Neroy%20Art%20Gallery" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="state-exhibition">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-state-art-gallery-hyderabad.jpg" alt="State Art Gallery Hyderabad" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2018 • Hyderabad, India</span>
+                <h4 class="exhibition-title">State Art Gallery Hyderabad</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Telangana State Art Gallery, Madhapur</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2018</span>
+                </div>
+                <p class="exhibition-desc">Prominent state gallery showcase introducing Om Thadkar's charcoal fine art to the art community of Hyderabad.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  State Exhibition
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20State%20Art%20Gallery%20Hyderabad" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-md-6 col-lg-4" data-cat="regional-heritage">
+          <div class="exhibition-card">
+            <div class="exhibition-poster-wrap">
+              <img src="/uploads/exhibitions/exhibition-latur-art-festival.jpg" alt="Latur Art Festival" loading="lazy">
+              
+            </div>
+            <div class="exhibition-body">
+              <div>
+                <span class="exhibition-year-badge">2012 • Latur, Maharashtra, India</span>
+                <h4 class="exhibition-title">Latur Art Festival</h4>
+                <div class="exhibition-location-item">
+                  <i class="fa-solid fa-location-dot fa-xs text-muted"></i>
+                  <span>Town Hall Cultural Centre</span>
+                </div>
+                <div class="exhibition-location-item">
+                  <i class="fa-regular fa-calendar fa-xs text-muted"></i>
+                  <span>2012</span>
+                </div>
+                <p class="exhibition-desc">Debut milestone exhibition at the artist's birthplace in Latur, marking the genesis of Om Thadkar's professional artistic career.</p>
+              </div>
+              <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary-subtle text-dark border text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">
+                  Regional &amp; Heritage
+                </span>
+                <a href="/contact?subject=Inquiry%3A%20Latur%20Art%20Festival" class="btn btn-sm btn-outline-dark rounded-0 px-3">
+                  Curatorial Inquiry
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- 2. Timeline View -->
+      <div id="exhibitionsTimelineView" class="d-none">
+        <div class="timeline-container" id="exhibitionsTimeline">
+        <div class="timeline-item left">
+          <div class="timeline-badge">2022</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">International</span>
+            <h4 class="font-display mb-1">World Art Dubai</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Dubai World Trade Centre, Dubai, UAE
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>April 2022
+            </div>
+            <p class="small text-secondary mb-0">Featured presentation of contemporary Indian charcoal fine art at World Art Dubai, showcasing equine vitality and grand scale pencil mastery to global collectors.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2018-2025</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">National Art Fair</span>
+            <h4 class="font-display mb-1">India Art Festival Mumbai</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Nehru Centre, Worli, Mumbai, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>Annual Edition 2018 – 2025
+            </div>
+            <p class="small text-secondary mb-0">Multi-year flagship solo and curated booth exhibits at the prestigious India Art Festival Mumbai, engaging connoisseurs, patrons, and architects.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2018-2025</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">National Art Fair</span>
+            <h4 class="font-display mb-1">India Art Festival Delhi</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Thyagaraj Stadium, New Delhi, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>Annual Edition 2018 – 2025
+            </div>
+            <p class="small text-secondary mb-0">Major national presentation exhibiting large-format charcoal on linen canvas series, drawing art enthusiasts across northern India.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2024/25</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">National Art Fair</span>
+            <h4 class="font-display mb-1">India Art Festival Hyderabad</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Hitex Exhibition Centre, Hyderabad, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2024 – 2025
+            </div>
+            <p class="small text-secondary mb-0">Showcase of spiritual and majestic wildlife charcoal collections at Hyderabad's premier contemporary art gathering.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2022-2024</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">National Art Fair</span>
+            <h4 class="font-display mb-1">India Art Festival Bengaluru</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Palace Grounds, Bengaluru, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2022 – 2024
+            </div>
+            <p class="small text-secondary mb-0">Exhibition of dynamic equine compositions and figurative pencil depth in the Silicon Valley of India.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2018-2024</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Art Fair</span>
+            <h4 class="font-display mb-1">Mumbai Art Fair</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Nehru Centre, Worli, Mumbai, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2018 – 2024
+            </div>
+            <p class="small text-secondary mb-0">Celebrated annual presence at the Mumbai Art Fair, featuring spiritual iconography, heritage expressions, and archaic charcoal medium revival.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2023</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Art Fair</span>
+            <h4 class="font-display mb-1">The Haat of Art Mumbai</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Nesco Exhibition Centre, Goregaon, Mumbai, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>November 2023
+            </div>
+            <p class="small text-secondary mb-0">Curated selection highlighting rhythm, classical instruments, and melodic soul rendered through hyper-detailed charcoal textures.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2023</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Corporate &amp; Hospitality</span>
+            <h4 class="font-display mb-1">Association with Hotel Novotel BKC</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Hotel Novotel, Bandra Kurla Complex, Mumbai, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2023
+            </div>
+            <p class="small text-secondary mb-0">Exclusive corporate art showcase and luxury lobby gallery collaboration in Mumbai's prime business district.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2019</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Gallery Solo/Group</span>
+            <h4 class="font-display mb-1">Pandit Bhimsen Joshi Art Gallery</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Pandit Bhimsen Joshi Kalagram, Aundh, Pune, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2019
+            </div>
+            <p class="small text-secondary mb-0">Exhibition celebrating musical divinity and Indian classical performing art heritage in Pune's cultural center.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2019</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Regional &amp; Heritage</span>
+            <h4 class="font-display mb-1">Shahu Smarak Bhavan Exhibition</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Shahu Smarak Bhavan, Kolhapur, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2019
+            </div>
+            <p class="small text-secondary mb-0">Special showcase in the historic city of Kolhapur celebrating royal heritage, Maratha legacy, and portraiture.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2018</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Gallery Solo/Group</span>
+            <h4 class="font-display mb-1">Balgandharva Art Gallery</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Balgandharva Rangmandir Complex, JM Road, Pune, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2018
+            </div>
+            <p class="small text-secondary mb-0">Renowned exhibition in historic Balgandharva gallery, displaying deep devotion and Saint Tukaram / Vithoba motifs.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2017/18</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Gallery Solo/Group</span>
+            <h4 class="font-display mb-1">Kalavishwa, Raja Ravi Verma Art Gallery</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Raja Ravi Verma Art Gallery, Ghole Road, Pune, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2017 – 2018
+            </div>
+            <p class="small text-secondary mb-0">Critically acclaimed two-year exhibition series in homage to master Indian realism, presented at Raja Ravi Verma Gallery.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2018</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Gallery Solo/Group</span>
+            <h4 class="font-display mb-1">DD Neroy Art Gallery</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>DD Neroy Gallery, Chowpatty, Mumbai, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2018
+            </div>
+            <p class="small text-secondary mb-0">Curated collection of panoramic landscapes and figurative fine art in South Mumbai's prestigious arts district.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item right">
+          <div class="timeline-badge">2018</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">State Exhibition</span>
+            <h4 class="font-display mb-1">State Art Gallery Hyderabad</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Telangana State Art Gallery, Madhapur, Hyderabad, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2018
+            </div>
+            <p class="small text-secondary mb-0">Prominent state gallery showcase introducing Om Thadkar's charcoal fine art to the art community of Hyderabad.</p>
+          </div>
+        </div>
+      
+        <div class="timeline-item left">
+          <div class="timeline-badge">2012</div>
+          <div class="timeline-content">
+            <span class="badge bg-dark text-white mb-2">Regional &amp; Heritage</span>
+            <h4 class="font-display mb-1">Latur Art Festival</h4>
+            <div class="small text-muted mb-2">
+              <i class="fa-solid fa-location-dot me-1"></i>Town Hall Cultural Centre, Latur, Maharashtra, India
+            </div>
+            <div class="small text-secondary mb-3">
+              <i class="fa-regular fa-calendar me-1"></i>2012
+            </div>
+            <p class="small text-secondary mb-0">Debut milestone exhibition at the artist's birthplace in Latur, marking the genesis of Om Thadkar's professional artistic career.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-artist">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="/" class="d-inline-block text-decoration-none">
+            <div class="footer-logo-box">
+              <img src="/uploads/logo/om-thadkar-signature-logo.png?v=1796023421050" alt="Om Thadkar Signature" class="footer-logo-img" data-setting="website_logo">
+            </div>
+          </a>
+          <p class="text-silver small mt-3" data-setting="footer_about">Reviving the archaic medium of charcoal and graphite with meticulous emotion, hyper-realistic precision, and visual harmony.</p>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+            <a href="https://www.instagram.com/omthadkar_art/?hl=en" target="_blank" rel="noopener" class="footer-social-icon social-instagram fs-5" title="Instagram" data-setting="instagram_url">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/919922233551" target="_blank" rel="noopener" class="footer-social-icon social-whatsapp fs-5" title="WhatsApp" data-setting="whatsapp_url">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://www.facebook.com/omthadkarart/" target="_blank" rel="noopener" class="footer-social-icon social-facebook fs-5" title="Facebook" data-setting="facebook_url">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://x.com/omthadkar_art" target="_blank" rel="noopener" class="footer-social-icon social-x fs-5" title="X (Twitter)" data-setting="x_url">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/om-thadkar-b63204144/" target="_blank" rel="noopener" class="footer-social-icon social-linkedin fs-5" title="LinkedIn" data-setting="linkedin_url">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:info@omthadkarart.com" class="footer-social-icon social-email fs-5" title="Email">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+            <a href="tel:+919922885557" class="footer-social-icon social-phone fs-5" title="Phone">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5 class="footer-heading">Navigation</h5>
+          <ul class="list-unstyled">
+            <li><a href="/" class="footer-link">Home</a></li>
+            <li><a href="/about" class="footer-link">About Us</a></li>
+            <li><a href="/gallery" class="footer-link">Gallery</a></li>
+            <li><a href="/exhibition" class="footer-link">Exhibitions</a></li>
+            <li><a href="/contact" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h5 class="footer-heading">Studio Direct</h5>
+          <p class="small text-silver mb-2">
+            <i class="fa-solid fa-phone me-2 text-white"></i> 
+            <a href="tel:+919922885557" class="text-silver text-decoration-none" data-setting="contact_number">+91 9922885557</a>
+          </p>
+          <p class="small text-silver mb-2">
+            <i class="fa-brands fa-whatsapp me-2 text-whatsapp"></i>
+            <a href="https://wa.me/919922233551" target="_blank" rel="noopener" class="text-silver text-decoration-none" data-setting="whatsapp_number">+91 9922233551</a>
+          </p>
+          <p class="small text-silver mb-2">
+            <i class="fa-solid fa-globe me-2 text-white"></i> 
+            <span data-setting="website_url">www.omthadkar.com</span>
+          </p>
+          <p class="small text-silver mb-0">
+            <i class="fa-solid fa-location-dot me-2 text-white"></i> 
+            <span data-setting="contact_location">Mumbai, Maharashtra, India</span>
+          </p>
+        </div>
+
+        <div class="col-12 col-md-5 col-lg-3 text-lg-end">
+          <h5 class="footer-heading">Instagram Official</h5>
+          <div class="qr-card-footer mb-2">
+            <img src="/images/instagram-qr.jpg" alt="Instagram @OMTHADKAR_ART QR Code" data-setting="instagram_qr">
+          </div>
+          <div class="small text-silver" data-setting="instagram_handle">@OMTHADKAR_ART</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar text-center">
+        <p class="mb-0" data-setting="footer_copyright">© 2026 Om Thadkar. All rights reserved. Designed &amp; Developed by <a href="https://www.techleaper.com" target="_blank" rel="noopener noreferrer">TechLeaper</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/exhibition.js"></script>
+
+
+
+</body></html>

@@ -285,7 +285,7 @@ function initContactForms() {
 // Guaranteed to open instantly (0ms) from embedded catalogue
 // Enriched asynchronously via API when available
 // ====================================================================
-const FALLBACK_ARTWORKS = [
+var FALLBACK_ARTWORKS = window.FALLBACK_ARTWORKS || [
   {
     "id": 1,
     "title": "The Devotion",

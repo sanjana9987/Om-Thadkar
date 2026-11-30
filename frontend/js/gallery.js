@@ -5,7 +5,7 @@
 // Includes embedded resilient catalogue data for zero-delay offline rendering.
 // ====================================================================
 
-const FALLBACK_ARTWORKS = [
+var FALLBACK_ARTWORKS = window.FALLBACK_ARTWORKS || [
   {
     "id": 1,
     "title": "The Devotion",

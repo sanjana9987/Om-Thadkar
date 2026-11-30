@@ -43,14 +43,21 @@ app.use('/uploads', express.static(uploadsDir));
 app.use('/uploads', express.static(path.join(frontendDir, 'images')));
 app.use('/images', express.static(path.join(frontendDir, 'images')));
 app.use('/images', express.static(uploadsDir));
-app.use('/css', express.static(path.join(frontendDir, 'css')));
-app.use('/js', express.static(path.join(frontendDir, 'js')));
+const staticNoCache = {
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.js') || filePath.endsWith('.css')) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+  }
+};
+app.use('/css', express.static(path.join(frontendDir, 'css'), staticNoCache));
+app.use('/js', express.static(path.join(frontendDir, 'js'), staticNoCache));
 app.use('/assets', express.static(path.join(frontendDir, 'assets')));
 app.use('/fonts', express.static(path.join(frontendDir, 'fonts')));
 
 // Admin Static Assets
-app.use('/admin/css', express.static(path.join(adminDir, 'css')));
-app.use('/admin/js', express.static(path.join(adminDir, 'js')));
+app.use('/admin/css', express.static(path.join(adminDir, 'css'), staticNoCache));
+app.use('/admin/js', express.static(path.join(adminDir, 'js'), staticNoCache));
 
 // Public Page Routes (supporting clean URLs and .html extensions)
 app.get(['/', '/index.html', '/index.php'], (req, res) => {
