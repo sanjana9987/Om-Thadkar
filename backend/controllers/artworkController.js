@@ -1,4 +1,4 @@
-const pool = require('../config/db');
+﻿const pool = require('../config/db');
 const fs = require('fs');
 const path = require('path');
 const liveUpdates = require('../services/liveUpdates');
@@ -108,7 +108,7 @@ exports.getArtworks = async (req, res) => {
 
     query += ' ORDER BY a.display_order ASC, a.year DESC, a.id DESC';
 
-    let rows = [];
+    let rows = null;
     try {
       const [dbRows] = await pool.query(query, params);
       rows = dbRows;
@@ -116,7 +116,7 @@ exports.getArtworks = async (req, res) => {
       console.warn('[Artwork Controller getArtworks] DB query failed, using catalogue fallback:', dbErr.message);
     }
 
-    if (!rows || rows.length === 0) {
+    if (rows === null) {
       rows = getFallbackArtworks(req.query);
     }
 
@@ -198,7 +198,7 @@ exports.getArtworkById = async (req, res) => {
 
 exports.getCategories = async (req, res) => {
   try {
-    let rows = [];
+    let rows = null;
     try {
       const query = `
         SELECT c.*, COUNT(a.id) AS artworks_count
@@ -214,7 +214,7 @@ exports.getCategories = async (req, res) => {
       console.warn('[Artwork Controller getCategories] DB query failed, using fallback:', dbErr.message);
     }
 
-    if (!rows || rows.length === 0) {
+    if (rows === null) {
       const allArts = fallbackData.artworks || [];
       rows = (fallbackData.artwork_categories || []).map(c => {
         const cnt = allArts.filter(a => a.category_id === c.id).length;
@@ -237,7 +237,7 @@ exports.getCategories = async (req, res) => {
 
 exports.getYears = async (req, res) => {
   try {
-    let rows = [];
+    let rows = null;
     try {
       const [dbRows] = await pool.query(`
         SELECT DISTINCT year, COUNT(*) AS count
@@ -251,7 +251,7 @@ exports.getYears = async (req, res) => {
       console.warn('[Artwork Controller getYears] DB query failed, using fallback:', dbErr.message);
     }
 
-    if (!rows || rows.length === 0) {
+    if (rows === null) {
       const counts = {};
       (fallbackData.artworks || []).forEach(a => {
         counts[a.year] = (counts[a.year] || 0) + 1;
@@ -586,4 +586,5 @@ exports.deleteCategory = async (req, res) => {
     return res.status(500).json({ success: false, message: 'Failed to delete category.' });
   }
 };
+
 

@@ -39,3 +39,7 @@ ehthumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Local Backups
+backup_pre_fix/
+

@@ -12,7 +12,7 @@ try {
 
 exports.getPublicSettings = async (req, res) => {
   try {
-    let rows = [];
+    let rows = null;
     try {
       const [dbRows] = await pool.query('SELECT setting_key, setting_value FROM website_settings');
       rows = dbRows;
@@ -20,7 +20,7 @@ exports.getPublicSettings = async (req, res) => {
       console.warn('[Settings Controller getPublicSettings] DB query failed, using fallback:', dbErr.message);
     }
 
-    if (!rows || rows.length === 0) {
+    if (rows === null) {
       rows = fallbackData.website_settings || [];
     }
 

@@ -6,6 +6,10 @@
 
 let siteSettings = {};
 
+function initArtworkModals() {
+  // Artwork modal event delegation active
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   await loadWebsiteSettings();
   initNavbarScroll();
@@ -19,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Load live website settings from API
 async function loadWebsiteSettings(isLiveUpdate = false) {
   try {
-    const url = '/api/settings/public' + (isLiveUpdate ? `?t=${Date.now()}` : '');
+    const url = `/api/settings/public?t=${Date.now()}`;
     const res = await fetch(url);
     const data = await res.json();
     if (data.success && data.settings) {
@@ -41,7 +45,7 @@ function formatOmThadkarHeading(text) {
 
 // Apply settings to DOM elements with matching data attributes
 function applyWebsiteSettings(s, isLiveUpdate = false) {
-  const cacheBust = isLiveUpdate ? `?v=${Date.now()}` : '';
+  const cacheBust = `?v=${Date.now()}`;
 
   // Update Artist Name
   document.querySelectorAll('[data-setting="artist_name"]').forEach(el => {
@@ -684,7 +688,11 @@ async function loadHomeFeaturedExhibitions() {
   try {
     const res = await fetch('/api/exhibitions?featured=1&t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.exhibitions && data.exhibitions.length > 0) {
+    if (data.success && Array.isArray(data.exhibitions)) {
+      if (data.exhibitions.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center py-5 text-muted">No featured exhibitions currently showcased.</div>';
+        return;
+      }
       container.innerHTML = data.exhibitions.map(ex => `
         <div class="col-md-6 col-lg-3">
           <div class="exhibition-card h-100">
@@ -724,7 +732,11 @@ async function loadHomeFeaturedArtworks() {
   try {
     const res = await fetch('/api/artworks?featured=1&t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.artworks && data.artworks.length > 0) {
+    if (data.success && Array.isArray(data.artworks)) {
+      if (data.artworks.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center py-5 text-muted">No featured artworks currently showcased.</div>';
+        return;
+      }
       container.innerHTML = data.artworks.slice(0, 6).map(art => `
         <div class="col-md-6 col-lg-4">
           <div class="artwork-card">

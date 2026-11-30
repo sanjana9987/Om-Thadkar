@@ -387,7 +387,7 @@ async function fetchCategories() {
   try {
     const res = await fetch('/api/artworks/categories?t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.categories && data.categories.length > 0) {
+    if (data.success && Array.isArray(data.categories)) {
       renderCategories(data.categories);
     }
   } catch (err) {
@@ -413,7 +413,7 @@ async function fetchYears() {
   try {
     const res = await fetch('/api/artworks/years?t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.years && data.years.length > 0) {
+    if (data.success && Array.isArray(data.years)) {
       renderYears(data.years);
     }
   } catch (err) {
@@ -425,7 +425,7 @@ async function fetchArtworks() {
   try {
     const res = await fetch('/api/artworks?t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.artworks && data.artworks.length > 0) {
+    if (data.success && Array.isArray(data.artworks)) {
       allArtworks = data.artworks;
       renderArtworks(allArtworks);
     } else {
@@ -611,3 +611,11 @@ function openArtworkModal(id) {
 }
 
 window.openArtworkModal = openArtworkModal;
+
+
+// Expose live refresh for real-time synchronization with admin updates
+window.refreshGalleryLive = async function() {
+  await fetchCategories();
+  await fetchYears();
+  await fetchArtworks();
+};

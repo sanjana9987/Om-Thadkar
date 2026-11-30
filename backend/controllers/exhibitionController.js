@@ -108,7 +108,7 @@ exports.getExhibitions = async (req, res) => {
 
     query += ' ORDER BY e.display_order ASC, e.id ASC';
 
-    let rows = [];
+    let rows = null;
     try {
       const [dbRows] = await pool.query(query, params);
       rows = dbRows;
@@ -116,7 +116,7 @@ exports.getExhibitions = async (req, res) => {
       console.warn('[Exhibition Controller getExhibitions] DB query failed, using fallback:', dbErr.message);
     }
 
-    if (!rows || rows.length === 0) {
+    if (rows === null) {
       rows = getFallbackExhibitions(req.query);
     }
 
@@ -177,7 +177,7 @@ exports.getExhibitionById = async (req, res) => {
 
 exports.getCategories = async (req, res) => {
   try {
-    let rows = [];
+    let rows = null;
     try {
       const [dbRows] = await pool.query(`
         SELECT c.*, COUNT(e.id) AS exhibitions_count
@@ -191,7 +191,7 @@ exports.getCategories = async (req, res) => {
       console.warn('[Exhibition Controller getCategories] DB query failed, using fallback:', dbErr.message);
     }
 
-    if (!rows || rows.length === 0) {
+    if (rows === null) {
       const allExhs = fallbackData.exhibitions || [];
       rows = (fallbackData.exhibition_categories || []).map(c => {
         const cnt = allExhs.filter(e => e.category_id === c.id).length;

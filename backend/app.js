@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
@@ -53,7 +53,7 @@ app.use('/admin/css', express.static(path.join(adminDir, 'css')));
 app.use('/admin/js', express.static(path.join(adminDir, 'js')));
 
 // Public Page Routes (supporting clean URLs and .html extensions)
-app.get(['/', '/index.html'], (req, res) => {
+app.get(['/', '/index.html', '/index.php'], (req, res) => {
   res.sendFile(path.join(frontendDir, 'pages', 'index.html'));
 });
 
@@ -74,7 +74,7 @@ app.get(['/contact', '/contact.html', '/contact-us', '/contact-us.html'], (req, 
 });
 
 // Admin Page Routes (supporting clean URLs and .html extensions)
-app.get(['/admin', '/admin/', '/admin/index.html'], (req, res) => {
+app.get(['/admin', '/admin/', '/admin/index.html', '/admin/index.php'], (req, res) => {
   res.sendFile(path.join(adminDir, 'pages', 'index.html'));
 });
 
@@ -96,6 +96,14 @@ app.get(['/admin/enquiries', '/admin/enquiries.html'], (req, res) => {
 
 app.get(['/admin/settings', '/admin/settings.html'], (req, res) => {
   res.sendFile(path.join(adminDir, 'pages', 'settings.html'));
+});
+
+// Ensure API responses are never cached by browsers or reverse proxies
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.set('Pragma', 'no-cache');
+  res.set('Expires', '0');
+  next();
 });
 
 // API Routes
@@ -166,4 +174,5 @@ app.use((err, req, res, next) => {
 });
 
 module.exports = app;
+
 

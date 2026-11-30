@@ -314,7 +314,7 @@ async function fetchExhibitionCategories() {
   try {
     const res = await fetch('/api/exhibitions/categories?t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.categories && data.categories.length > 0) {
+    if (data.success && Array.isArray(data.categories)) {
       renderExhibitionCategories(data.categories);
     }
   } catch (err) {
@@ -326,7 +326,7 @@ async function fetchExhibitions() {
   try {
     const res = await fetch('/api/exhibitions?t=' + Date.now());
     const data = await res.json();
-    if (data.success && data.exhibitions && data.exhibitions.length > 0) {
+    if (data.success && Array.isArray(data.exhibitions)) {
       allExhibitions = data.exhibitions;
       renderExhibitions();
     } else {
@@ -450,3 +450,10 @@ function initViewSwitchers() {
     cardView.classList.add('d-none');
   });
 }
+
+
+// Expose live refresh for real-time synchronization with admin updates
+window.refreshExhibitionsLive = async function() {
+  await fetchExhibitionCategories();
+  await fetchExhibitions();
+};
