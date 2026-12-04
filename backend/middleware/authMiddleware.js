@@ -45,9 +45,12 @@ async function authenticateAdmin(req, res, next) {
     next();
   } catch (error) {
     console.error('[Auth Middleware] Error:', error);
-    return res.status(500).json({
+    const isConnErr = error && (error.code === 'ECONNREFUSED' || error.code === 'PROTOCOL_CONNECTION_LOST' || error.code === 'ECONNRESET');
+    return res.status(isConnErr ? 503 : 500).json({
       success: false,
-      message: 'Server error during authentication verification.'
+      message: isConnErr
+        ? 'Database service is unavailable (MySQL connection refused/lost). Please ensure MySQL is running.'
+        : 'Server error during authentication verification.'
     });
   }
 }

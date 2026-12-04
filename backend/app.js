@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
@@ -41,6 +41,7 @@ const adminDir = path.join(rootDir, 'admin');
 // Uploads & Static Assets with mutual fallback (avoids broken images if paths vary)
 app.use('/uploads', express.static(uploadsDir));
 app.use('/uploads', express.static(path.join(frontendDir, 'images')));
+app.use('/uploads/artworks', express.static(path.join(frontendDir, 'images')));
 app.use('/images', express.static(path.join(frontendDir, 'images')));
 app.use('/images', express.static(uploadsDir));
 const staticNoCache = {
