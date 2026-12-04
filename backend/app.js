@@ -137,11 +137,19 @@ app.get('/api/live-updates/status', (req, res) => {
 app.get('/api/health', async (req, res) => {
   let dbStatus = 'connected';
   let dbError = null;
+  let dbDriver = 'unknown';
+  let targetDb = process.env.DB_NAME || 'om_thadkar_db';
 
   try {
     const pool = require('./config/db');
     const conn = await pool.getConnection();
     conn.release();
+    dbDriver = pool.driver;
+    targetDb = pool.activeDatabase || targetDb;
+    if (pool.isFallback || dbDriver === 'json_fallback') {
+      dbStatus = 'disconnected';
+      dbError = pool.lastError || 'MySQL connection failed; running in read-only JSON fallback.';
+    }
   } catch (err) {
     dbStatus = 'disconnected';
     dbError = err.message;
@@ -157,8 +165,9 @@ app.get('/api/health', async (req, res) => {
     environment: process.env.NODE_ENV || 'production',
     database: {
       status: dbStatus,
+      driver: dbDriver,
       error: dbError,
-      targetDb: process.env.DB_NAME || 'om_thadkar_db'
+      targetDb
     },
     artist: 'Om Thadkar Charcoal Fine Art',
     timestamp: new Date().toISOString()

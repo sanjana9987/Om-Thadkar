@@ -5,8 +5,9 @@ const JWT_SECRET = process.env.JWT_SECRET || 'om_thadkar_secret_2026';
 
 async function authenticateAdmin(req, res, next) {
   try {
-    // Check standard authorization header as well as Apache/cPanel proxy headers
+    // Check standard authorization header as well as Apache/LiteSpeed proxy headers
     const authHeader = req.headers.authorization 
+      || req.headers['x-admin-authorization']
       || req.headers['x-http-authorization'] 
       || req.headers['http_authorization'];
 

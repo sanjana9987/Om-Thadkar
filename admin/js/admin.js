@@ -3,7 +3,8 @@
 // ====================================================================
 
 document.addEventListener('DOMContentLoaded', async () => {
-  if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') {
+  const path = window.location.pathname;
+  if (path === '/admin' || path === '/admin/' || path === '/admin/index.html' || path === '/admin/pages/index.html') {
     await loadDashboardStats();
   }
 });

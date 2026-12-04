@@ -5,6 +5,18 @@ const pool = require('../config/db');
 const JWT_SECRET = process.env.JWT_SECRET || 'om_thadkar_secret_2026';
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
 
+async function ensureDbConnected(res) {
+  await pool.getConnection().then(c => c.release()).catch(() => {});
+  if (pool.isFallback || pool.driver === 'json_fallback') {
+    res.status(503).json({
+      success: false,
+      message: `Live database is disconnected (${pool.lastError || 'MySQL connection failed'}). Please verify DB_HOST, DB_USER, DB_PASSWORD, and DB_NAME in cPanel .env.`
+    });
+    return false;
+  }
+  return true;
+}
+
 exports.login = async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -15,6 +27,8 @@ exports.login = async (req, res) => {
         message: 'Username and password are required.'
       });
     }
+
+    if (!(await ensureDbConnected(res))) return;
 
     const [rows] = await pool.query(
       'SELECT * FROM admins WHERE username = ? OR email = ? LIMIT 1',
@@ -155,6 +169,8 @@ exports.changePassword = async (req, res) => {
         message: 'New password must be at least 6 characters long.'
       });
     }
+
+    if (!(await ensureDbConnected(res))) return;
 
     const [rows] = await pool.query('SELECT password_hash FROM admins WHERE id = ?', [req.admin.id]);
     if (rows.length === 0) {

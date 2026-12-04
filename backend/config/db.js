@@ -5,6 +5,8 @@ require('dotenv').config({ path: path.resolve(__dirname, '..', '..', '.env') });
 
 let activePool = null;
 let initPromise = null;
+let lastMysqlError = null;
+let activeDbName = null;
 
 // Safe fallback dataset
 let fallbackData = null;
@@ -185,6 +187,14 @@ function createSqlitePool() {
   }
 }
 
+async function tryConnectMysql(config) {
+  const candidatePool = mysql.createPool(config);
+  const conn = await candidatePool.getConnection();
+  conn.release();
+  candidatePool.driver = 'mysql';
+  return candidatePool;
+}
+
 async function initDatabase() {
   if (process.env.DB_DRIVER === 'sqlite') {
     activePool = createSqlitePool();
@@ -192,11 +202,15 @@ async function initDatabase() {
     return activePool;
   }
 
+  const rawDbName = (process.env.DB_NAME || 'om_thadkar_db').trim();
+  const rawHost = (process.env.DB_HOST || '127.0.0.1').trim();
+  const rawUser = (process.env.DB_USER || 'root').trim();
+
   // Attempt MySQL connection with generous 15 second timeout for shared hosting
   const poolConfig = {
-    user: process.env.DB_USER || 'root',
+    user: rawUser,
     password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : '',
-    database: process.env.DB_NAME || 'om_thadkar_db',
+    database: rawDbName,
     waitForConnections: true,
     connectionLimit: parseInt(process.env.DB_CONNECTION_LIMIT || '10', 10),
     queueLimit: 0,
@@ -209,20 +223,48 @@ async function initDatabase() {
   if (process.env.DB_SOCKET_PATH) {
     poolConfig.socketPath = process.env.DB_SOCKET_PATH;
   } else {
-    poolConfig.host = process.env.DB_HOST || '127.0.0.1';
+    poolConfig.host = rawHost;
     poolConfig.port = parseInt(process.env.DB_PORT || '3306', 10);
   }
 
   try {
-    const mysqlPool = mysql.createPool(poolConfig);
-    const conn = await mysqlPool.getConnection();
+    activePool = await tryConnectMysql(poolConfig);
+    activeDbName = poolConfig.database;
+    lastMysqlError = null;
     console.log(`[Database] Connected successfully to MySQL (${poolConfig.database})`);
-    conn.release();
-    mysqlPool.driver = 'mysql';
-    activePool = mysqlPool;
     return activePool;
   } catch (err) {
-    console.warn(`[Database Warning] MySQL connection attempt failed (${err.message}).`);
+    lastMysqlError = `${err.code || 'MYSQL_ERROR'}: ${err.message}`;
+    console.warn(`[Database Warning] MySQL connection attempt failed (${lastMysqlError}).`);
+
+    // Build fallback host & database candidates for common cPanel naming/socket mismatches
+    const hostsToTry = process.env.DB_SOCKET_PATH
+      ? [undefined]
+      : [...new Set([rawHost, rawHost === '127.0.0.1' ? 'localhost' : '127.0.0.1'])];
+
+    const dbNamesToTry = [...new Set([
+      rawDbName,
+      rawDbName.includes('-') ? rawDbName.replace(/-/g, '_') : null,
+      rawDbName.includes('-') ? rawDbName.replace(/-/g, '') : null
+    ].filter(Boolean))];
+
+    for (const candidateHost of hostsToTry) {
+      for (const candidateDb of dbNamesToTry) {
+        if (candidateHost === rawHost && candidateDb === rawDbName) continue;
+        const retryConfig = { ...poolConfig, database: candidateDb };
+        if (candidateHost) retryConfig.host = candidateHost;
+        try {
+          activePool = await tryConnectMysql(retryConfig);
+          activeDbName = candidateDb;
+          lastMysqlError = null;
+          console.log(`[Database] Connected successfully via fallback (${candidateHost || 'socket'} / ${candidateDb})`);
+          return activePool;
+        } catch (retryErr) {
+          console.warn(`[Database Warning] Fallback (${candidateHost || 'socket'} / ${candidateDb}) failed: ${retryErr.message}`);
+        }
+      }
+    }
+
     activePool = createSqlitePool();
     return activePool;
   }
@@ -249,6 +291,15 @@ const poolProxy = {
   },
   get driver() {
     return activePool ? activePool.driver : 'initializing';
+  },
+  get isFallback() {
+    return Boolean(activePool && activePool.isFallback);
+  },
+  get lastError() {
+    return lastMysqlError;
+  },
+  get activeDatabase() {
+    return activeDbName || process.env.DB_NAME || 'om_thadkar_db';
   }
 };
 

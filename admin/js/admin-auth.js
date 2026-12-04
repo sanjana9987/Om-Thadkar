@@ -18,6 +18,7 @@ async function adminFetch(url, options = {}) {
     headers['Content-Type'] = 'application/json';
   }
   headers['Authorization'] = `Bearer ${token}`;
+  headers['X-Admin-Authorization'] = `Bearer ${token}`;
 
   try {
     const res = await fetch(url, { ...options, headers });
@@ -46,7 +47,10 @@ function checkAdminAuth() {
   if (isLoginPage && token) {
     // Verify token validity
     fetch('/api/auth/me', {
-      headers: { 'Authorization': `Bearer ${token}` }
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'X-Admin-Authorization': `Bearer ${token}`
+      }
     })
     .then(r => r.json())
     .then(data => {
