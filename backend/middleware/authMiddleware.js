@@ -6,9 +6,9 @@ const JWT_SECRET = process.env.JWT_SECRET || 'om_thadkar_secret_2026';
 async function authenticateAdmin(req, res, next) {
   try {
     // Check standard authorization header as well as Apache/LiteSpeed proxy headers
-    const authHeader = req.headers.authorization 
+    const authHeader = req.headers.authorization
       || req.headers['x-admin-authorization']
-      || req.headers['x-http-authorization'] 
+      || req.headers['x-http-authorization']
       || req.headers['http_authorization'];
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -29,10 +29,15 @@ async function authenticateAdmin(req, res, next) {
       });
     }
 
-    const [rows] = await pool.query(
-      'SELECT id, username, email, full_name, role FROM admins WHERE id = ?',
-      [decoded.id]
-    );
+    const [rows] = decoded.id
+      ? await pool.query(
+          'SELECT id, username, email, full_name, role FROM admins WHERE id = ?',
+          [decoded.id]
+        )
+      : await pool.query(
+          'SELECT id, username, email, full_name, role FROM admins WHERE username = ? LIMIT 1',
+          [decoded.username || '']
+        );
 
     if (rows.length === 0) {
       return res.status(401).json({

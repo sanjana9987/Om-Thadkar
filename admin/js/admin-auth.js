@@ -21,7 +21,7 @@ async function adminFetch(url, options = {}) {
   headers['X-Admin-Authorization'] = `Bearer ${token}`;
 
   try {
-    const res = await fetch(url, { ...options, headers });
+    const res = await fetch(url, { cache: 'no-store', ...options, headers });
     if (res.status === 401) {
       // Session expired
       logoutAdmin();
@@ -47,22 +47,29 @@ function checkAdminAuth() {
   if (isLoginPage && token) {
     // Verify token validity
     fetch('/api/auth/me', {
+      cache: 'no-store',
       headers: {
         'Authorization': `Bearer ${token}`,
         'X-Admin-Authorization': `Bearer ${token}`
       }
     })
-    .then(r => r.json())
-    .then(data => {
-      if (data.success) {
-        window.location.href = '/admin';
-      } else {
+      .then(async r => {
+        const data = await r.json();
+        if (r.ok && data.success) {
+          window.location.href = '/admin/';
+        } else if (r.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+        } else if (data && data.message) {
+          const alertBox = document.getElementById('loginAlert');
+          if (alertBox) {
+            alertBox.textContent = data.message;
+            alertBox.classList.remove('d-none');
+          }
+        }
+      })
+      .catch(() => {
         localStorage.removeItem(TOKEN_KEY);
-      }
-    })
-    .catch(() => {
-      localStorage.removeItem(TOKEN_KEY);
-    });
+      });
   }
 
   // Populate admin name in navbar if present
@@ -71,7 +78,7 @@ function checkAdminAuth() {
     try {
       const user = JSON.parse(localStorage.getItem(ADMIN_USER_KEY) || '{}');
       adminNameEl.textContent = user.full_name || user.username || 'Om Thadkar';
-    } catch (e) {}
+    } catch (e) { }
   }
 }
 
@@ -105,7 +112,7 @@ function initLoginForm() {
       if (data.success && data.token) {
         localStorage.setItem(TOKEN_KEY, data.token);
         localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(data.admin));
-        window.location.href = '/admin';
+        window.location.href = '/admin/';
       } else {
         if (alertBox) {
           alertBox.textContent = data.message || 'Login failed. Please check your credentials.';
